@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hacker Surprise</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: #00ffcc;
+    font-family: monospace;
+}
+
+.container {
+    padding: 20px;
+    text-align: center;
+}
+
+input {
+    padding: 10px;
+    width: 80%;
+    background: black;
+    border: 1px solid #00ffcc;
+    color: #00ffcc;
+    outline: none;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.yes {
+    background: #00ffcc;
+    color: black;
+}
+
+.no {
+    background: red;
+    color: white;
+}
+
+#terminal {
+    padding: 20px;
+    text-align: left;
+    white-space: pre-line;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+    <h2>ENTER YOUR NAME</h2>
+    <input type="text" id="name" placeholder="Full Name">
+
+    <h3>Do you want to open the surprise?</h3>
+
+    <button class="yes" onclick="yesClick()">YES</button>
+    <button class="no" id="noBtn" onclick="noClick()">NO</button>
+
+    <div id="message"></div>
+</div>
+
+<!-- 🎵 Sound -->
+<audio id="bgm" loop>
+  <source src="https://www.fesliyanstudios.com/play-mp3/4385" type="audio/mpeg">
+</audio>
+
+<script>
+let noCount = 0;
+
+function noClick() {
+    noCount++;
+    let msg = document.getElementById("message");
+    let noBtn = document.getElementById("noBtn");
+
+    if (noCount === 1) {
+        msg.innerText = "You don't want the surprise 😢";
+        noBtn.style.transform = "scale(0.8)";
+    } else if (noCount === 2) {
+        msg.innerText = "Huh... really? 🤨";
+        noBtn.style.transform = "scale(0.6)";
+    } else if (noCount === 3) {
+        msg.innerText = "Seriouslyyyyy 😭";
+        noBtn.style.transform = "scale(0.4)";
+    } else {
+        msg.innerText = "No option removed 😈";
+        noBtn.style.display = "none";
+    }
+}
+
+function yesClick() {
+    let name = document.getElementById("name").value;
+
+    if (name === "") {
+        alert("Enter your name 😒");
+        return;
+    }
+
+    document.getElementById("bgm").play();
+
+    document.body.innerHTML = `<div id="terminal"></div>`;
+    startTyping(name);
+}
+
+function typeLine(text, delay = 40) {
+    return new Promise(resolve => {
+        let terminal = document.getElementById("terminal");
+        let i = 0;
+
+        function typing() {
+            if (i < text.length) {
+                terminal.innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typing, delay);
+            } else {
+                terminal.innerHTML += "\\n";
+                resolve();
+            }
+        }
+
+        typing();
+    });
+}
+
+async function startTyping(name) {
+
+    const allowedName = "Maha Rakshaga"; // 🔥 CHANGE THIS NAME
+
+    await typeLine("Initializing system...");
+    await typeLine("Accessing secure server...");
+    await typeLine("Decrypting user identity...");
+    await typeLine("User detected: " + name);
+
+    // ❌ WRONG USER
+    if (name.toLowerCase() !== allowedName.toLowerCase()) {
+
+        await typeLine("⚠️ Unauthorized user detected...");
+        await typeLine("Access denied ❌");
+        await typeLine("This message isn't for you...");
+
+        await new Promise(r => setTimeout(r, 1500));
+
+        document.body.innerHTML = `
+            <div style="text-align:center; padding:40px;">
+                <h2 style="color:#00ffcc;">Hey ${name}</h2>
+                <p>This surprise isn't meant for you 😶</p>
+            </div>
+        `;
+        return;
+    }
+
+    // ✅ CORRECT PERSON
+    await typeLine("Analyzing emotions...");
+    await typeLine("❤️ Status: Special Person Detected");
+    await typeLine("Access Granted ✅");
+    await typeLine("Loading surprise...");
+
+    await new Promise(r => setTimeout(r, 1000));
+
+    document.body.innerHTML = `
+        <div style="text-align:center; padding:40px;">
+            <h1 style="color:#00ffcc;">Hey ${name} 💖</h1>
+            <p style="font-size:20px;">
+                I didn't build this just for fun...<br><br>
+                I built this because you're special to me 🌸<br><br>
+                Every click you made led you here...<br>
+                soo you're selected to buy me an ice cream... <br><br>
+                This is your surprise 🎁
+            </p>
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
